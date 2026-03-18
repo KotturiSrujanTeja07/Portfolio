@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srujan Teja Kotturi — Data Analyst & AI/ML Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --text2: #9090a8;
+    --text3: #5a5a72;
+    --accent: #7fffb0;
+    --accent2: #3de87e;
+    --accent-dim: rgba(127,255,176,0.08);
+    --accent-dim2: rgba(127,255,176,0.15);
+    --blue: #60b4ff;
+    --amber: #ffcf60;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127,255,176,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,255,176,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* Sections */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5rem;
+    max-width: 1000px;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--text2);
+    font-weight: 300;
+    margin-top: 1.5rem;
+    max-width: 600px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.5s;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.65s;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.75rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  /* Section headers */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    padding-top: 6rem;
+  }
+
+  .sec-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .sec-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .skill-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 400;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    background: var(--bg2);
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .tag.highlight {
+    border-color: rgba(127,255,176,0.3);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* Experience */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .exp-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    background: var(--bg2);
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .exp-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+
+  .exp-card:hover::before { opacity: 1; }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .exp-role {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--text2);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .exp-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1rem;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(127,255,176,0.2);
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding-bottom: 4rem;
+  }
+
+  .proj-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .proj-card:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+    transform: translateY(-3px);
+  }
+
+  .proj-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .proj-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .proj-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .proj-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0.5rem;
+  }
+
+  /* Certifications */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-bottom: 4rem;
+  }
+
+  .cert-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg2);
+  }
+
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .cert-date {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 0.5rem;
+  }
+
+  /* Contact */
+  .contact-wrap {
+    text-align: center;
+    padding: 5rem 0 6rem;
+  }
+
+  .contact-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .contact-heading em { color: var(--accent); font-style: italic; }
+
+  .contact-sub {
+    color: var(--text2);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 0 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">STK_</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="margin: 0 auto; padding-left: 3rem; padding-right: 3rem;">
+  <div class="hero-tag">// available for full-time roles</div>
+  <h1 class="hero-name">Srujan<br>Teja <em>Kotturi</em></h1>
+  <p class="hero-sub">Data Analyst & AI/ML Developer. I build models, pipelines, and dashboards that turn raw data into decisions.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Get in touch ↗</a>
+    <a href="https://github.com/KotturiSrujanTeja07" target="_blank" class="btn btn-outline">GitHub</a>
+    <a href="https://linkedin.com/in/kotturi-srujan-teja" target="_blank" class="btn btn-outline">LinkedIn</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">3+</div>
+      <div class="stat-label">ML PROJECTS</div>
+    </div>
+    <div>
+      <div class="stat-num">4mo</div>
+      <div class="stat-label">AI INTERNSHIP</div>
+    </div>
+    <div>
+      <div class="stat-num">7.8</div>
+      <div class="stat-label">CGPA / 10</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">CERTIFICATIONS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="margin: 0 auto; padding-left: 3rem; padding-right: 3rem;">
+  <div class="sec-header reveal">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">About</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <strong>Computer Science (Data Science)</strong> undergraduate at CMR College of Engineering & Technology, Hyderabad — building at the intersection of data engineering, machine learning, and intelligent systems.</p>
+      <p>I've worked end-to-end on <strong>deep learning pipelines</strong> — from preprocessing raw datasets to training GAN and LSTM architectures and shipping them with interactive interfaces. I care about the full stack: clean data, meaningful models, and usable outputs.</p>
+      <p>During my internship at <strong>Talent Trek E-Learning</strong>, I worked on real-world ML workflows, EDA, and production-style version control. I'm a <strong>hackathon finalist</strong> (Web Wars — CMRCET) and actively competitive on LeetCode and CodeChef.</p>
+      <p>Currently seeking <strong>Data Analyst or AI/ML roles</strong> where I can build systems that create measurable impact.</p>
+    </div>
+    <div class="about-skills">
+      <div>
+        <div class="skill-group-label">CORE</div>
+        <div class="skill-tags">
+          <span class="tag highlight">Python</span>
+          <span class="tag highlight">SQL</span>
+          <span class="tag highlight">Machine Learning</span>
+          <span class="tag highlight">Deep Learning</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">FRAMEWORKS</div>
+        <div class="skill-tags">
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Keras</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">ANALYTICS & VIZ</div>
+        <div class="skill-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">EDA</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">AI / CONCEPTS</div>
+        <div class="skill-tags">
+          <span class="tag">NLP</span>
+          <span class="tag">GANs</span>
+          <span class="tag">Neural Networks</span>
+          <span class="tag">Time Series</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">TOOLS</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Gradio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="margin: 0 auto; padding-left: 3rem; padding-right: 3rem;">
+  <div class="sec-header reveal">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Experience</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-card reveal">
+      <div class="exp-top">
+        <div class="exp-role">Artificial Intelligence Intern</div>
+        <div class="exp-date">May 2025 – Aug 2025</div>
+      </div>
+      <div class="exp-company">Talent Trek E-Learning</div>
+      <ul class="exp-bullets">
+        <li>Built and evaluated ML models end-to-end — data ingestion, preprocessing, training, validation, and debugging using Python and Scikit-learn.</li>
+        <li>Conducted EDA on real-world datasets to surface patterns and inform model design decisions.</li>
+        <li>Developed structured ML workflows with reusable pipelines, reducing manual preprocessing overhead across project iterations.</li>
+        <li>Managed version control and collaborative development using Git and GitHub in a team environment.</li>
+      </ul>
+      <div class="exp-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Scikit-learn</span>
+        <span class="stack-tag">EDA</span>
+        <span class="stack-tag">Git</span>
+        <span class="stack-tag">ML Pipelines</span>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-top">
+        <div class="exp-role">B.Tech — Computer Science Engineering (Data Science)</div>
+        <div class="exp-date">2022 – Present</div>
+      </div>
+      <div class="exp-company">CMR College of Engineering & Technology, Hyderabad · CGPA: 7.8/10</div>
+      <ul class="exp-bullets">
+        <li>Specialization in Data Science with coursework in AI, Machine Learning, Deep Learning, and Data Structures.</li>
+        <li>Finalist in Web Wars Hackathon — built and deployed a full-stack web application under competition conditions.</li>
+        <li>Active competitive programmer on LeetCode, CodeChef, and Codeforces.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="margin: 0 auto; padding-left: 3rem; padding-right: 3rem;">
+  <div class="sec-header reveal">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Projects</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+    <a href="https://github.com/KotturiSrujanTeja07" target="_blank" class="proj-card reveal">
+      <div class="proj-icon">🧠</div>
+      <div class="proj-title">Text-to-Image Synthesis · BiLSTM + GAN</div>
+      <div class="proj-desc">Deep learning pipeline that generates images from natural language descriptions. BiLSTM encodes text; GAN synthesizes images. Deployed with a live Gradio interface for real-time inference.</div>
+      <div class="exp-stack" style="margin-top: 0;">
+        <span class="stack-tag">TensorFlow</span>
+        <span class="stack-tag">Keras</span>
+        <span class="stack-tag">GAN</span>
+        <span class="stack-tag">NLP</span>
+        <span class="stack-tag">Gradio</span>
+      </div>
+      <div class="proj-link">View on GitHub ↗</div>
+    </a>
+
+    <a href="#" class="proj-card reveal">
+      <div class="proj-icon">🚌</div>
+      <div class="proj-title">Bus Passenger Demand Forecasting</div>
+      <div class="proj-desc">Neural network model predicting hourly boarding demand using smart card transit data. Handled imbalanced datasets and applied preprocessing for reliable time-series prediction.</div>
+      <div class="exp-stack" style="margin-top: 0;">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">TensorFlow</span>
+        <span class="stack-tag">Pandas</span>
+        <span class="stack-tag">Time Series</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/KotturiSrujanTeja07" target="_blank" class="proj-card reveal">
+      <div class="proj-icon">📊</div>
+      <div class="proj-title">Vrinda Store Sales Dashboard</div>
+      <div class="proj-desc">Interactive annual sales report dashboard in Excel analyzing customer behavior and product performance across segments. Surfaces actionable insights to drive future sales strategy.</div>
+      <div class="exp-stack" style="margin-top: 0;">
+        <span class="stack-tag">MS Excel</span>
+        <span class="stack-tag">EDA</span>
+        <span class="stack-tag">Data Visualization</span>
+        <span class="stack-tag">BI</span>
+      </div>
+      <div class="proj-link">View on GitHub ↗</div>
+    </a>
+
+    <a href="https://github.com/KotturiSrujanTeja07" target="_blank" class="proj-card reveal">
+      <div class="proj-icon">🍽️</div>
+      <div class="proj-title">Food Flex — Full Stack Web App</div>
+      <div class="proj-desc">Full-stack web application with user authentication, backend logic, and database integration. Implemented CRUD operations and optimized SQL queries for efficient data handling.</div>
+      <div class="exp-stack" style="margin-top: 0;">
+        <span class="stack-tag">PHP</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">HTML/CSS</span>
+      </div>
+      <div class="proj-link">View on GitHub ↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" style="margin: 0 auto; padding-left: 3rem; padding-right: 3rem;">
+  <div class="sec-header reveal">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Certifications</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cert-grid reveal" style="padding-bottom: 4rem;">
+    <div class="cert-card">
+      <div class="cert-issuer">SALESFORCE</div>
+      <div class="cert-name">Agentforce Specialist</div>
+      <div class="cert-date">Dec 2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">CISCO NETWORKING ACADEMY</div>
+      <div class="cert-name">Introduction to Data Science</div>
+      <div class="cert-date">Jan 2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">CISCO NETWORKING ACADEMY</div>
+      <div class="cert-name">Networking Basics</div>
+      <div class="cert-date">Jan 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="margin: 0 auto; padding-left: 3rem; padding-right: 3rem;">
+  <div class="contact-wrap reveal">
+    <h2 class="contact-heading">Let's build something<br><em>worth building.</em></h2>
+    <p class="contact-sub">Open to full-time roles in Data Analytics and AI/ML engineering. Based in Hyderabad — open to remote and relocation.</p>
+    <div class="contact-links">
+      <a href="mailto:tejasrujan788@gmail.com" class="btn btn-primary">tejasrujan788@gmail.com ↗</a>
+      <a href="https://linkedin.com/in/kotturi-srujan-teja" target="_blank" class="btn btn-outline">LinkedIn</a>
+      <a href="https://github.com/KotturiSrujanTeja07" target="_blank" class="btn btn-outline">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Srujan Teja Kotturi · Hyderabad · 2026</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
